@@ -7,9 +7,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&family=Syne:wght@400;600;800&display=swap');
-
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
     --bg:       #070b10;
     --panel:    #0d1520;
@@ -23,7 +21,6 @@
     --warn:     #ffa657;
     --grid:     #0f1e2e;
   }
-
   html, body {
     width: 100%; height: 100%;
     background: var(--bg);
@@ -31,7 +28,6 @@
     font-family: 'JetBrains Mono', monospace;
     overflow: hidden;
   }
-
   /* ── LAYOUT ── */
   #app {
     display: grid;
@@ -40,7 +36,6 @@
     width: 100vw; height: 100vh;
     gap: 0;
   }
-
   /* ── HEADER ── */
   #header {
     grid-column: 1 / -1;
@@ -57,7 +52,6 @@
     color: var(--text);
   }
   #header h1 span { color: var(--ref); }
-
   .controller-tabs {
     display: flex; gap: 6px; margin-left: 16px;
   }
@@ -77,7 +71,6 @@
   .tab.active-fl  { background: rgba(63,185,80,0.12);  border-color: var(--fl);   color: var(--fl); }
   .tab.active-smc { background: rgba(240,128,96,0.12); border-color: var(--smc);  color: var(--smc); }
   .tab.active-adap{ background: rgba(192,132,252,0.12);border-color: var(--adap); color: var(--adap); }
-
   .header-controls { display: flex; gap: 8px; margin-left: auto; align-items: center; }
   .btn {
     padding: 5px 12px;
@@ -90,7 +83,6 @@
   .btn:hover { color: var(--text); border-color: #3a5070; background: rgba(255,255,255,0.03); }
   .btn.active { background: rgba(88,166,255,0.12); border-color: var(--ref); color: var(--ref); }
   #speedDisplay { font-size: 11px; color: var(--muted); }
-
   /* ── LEFT PANEL ── */
   #left-panel {
     grid-row: 2 / 3;
@@ -100,14 +92,12 @@
     overflow-y: auto;
     display: flex; flex-direction: column; gap: 14px;
   }
-
   .panel-section { display: flex; flex-direction: column; gap: 8px; }
   .panel-label {
     font-size: 9px; letter-spacing: 0.12em; font-weight: 600;
     color: var(--muted); text-transform: uppercase;
     border-bottom: 1px solid var(--border); padding-bottom: 4px;
   }
-
   .param-row {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
@@ -122,7 +112,6 @@
     appearance: none; width: 10px; height: 10px;
     border-radius: 50%; background: var(--ref); cursor: pointer;
   }
-
   .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .metric-card {
     background: var(--bg); border: 1px solid var(--border);
@@ -130,10 +119,8 @@
   }
   .metric-card .m-label { font-size: 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
   .metric-card .m-val   { font-size: 15px; font-weight: 600; margin-top: 2px; }
-
   .legend-item { display: flex; align-items: center; gap: 8px; font-size: 10px; color: var(--muted); }
   .legend-dot  { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-
   /* ── 3D VIEWPORT ── */
   #viewport {
     grid-row: 2 / 3;
@@ -151,7 +138,17 @@
     pointer-events: none;
   }
   .viewport-overlay span { color: var(--text); }
-
+  .plant-badge {
+    position: absolute; bottom: 12px; left: 12px;
+    font-size: 8px; color: var(--warn);
+    letter-spacing: 0.08em;
+    pointer-events: none;
+    background: rgba(7,11,16,0.85);
+    border: 1px solid var(--warn);
+    border-radius: 3px;
+    padding: 4px 8px;
+    text-transform: uppercase;
+  }
   /* ── RIGHT PANEL ── */
   #right-panel {
     grid-row: 2 / 3;
@@ -161,7 +158,6 @@
     display: flex; flex-direction: column; gap: 10px;
     overflow-y: auto;
   }
-
   /* ── BOTTOM ERROR PLOTS ── */
   #bottom-panel {
     grid-column: 1 / -1;
@@ -179,7 +175,6 @@
   .plot-label { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; display: flex; justify-content: space-between; }
   .plot-label span { color: var(--text); }
   canvas.plot-canvas { width: 100%; height: 150px; display: block; }
-
   /* ── STATUS BAR ── */
   #statusbar {
     position: absolute; bottom: 224px; left: 0; right: 0;
@@ -191,7 +186,6 @@
   }
   #statusbar .sb-item { display: flex; gap: 6px; }
   #statusbar .sb-item span { color: var(--text); }
-
   /* Scrollbar */
   ::-webkit-scrollbar { width: 4px; }
   ::-webkit-scrollbar-track { background: transparent; }
@@ -200,7 +194,6 @@
 </head>
 <body>
 <div id="app">
-
   <!-- HEADER -->
   <div id="header">
     <h1>NON-LINEAR CONTROL <span>SIMULATOR</span></h1>
@@ -218,14 +211,21 @@
       <button class="btn" onclick="resetSim()">⟳ Reset</button>
     </div>
   </div>
-
   <!-- LEFT PANEL -->
   <div id="left-panel">
     <div class="panel-section">
       <div class="panel-label">Controller Parameters</div>
       <div id="param-container"></div>
     </div>
-
+    <div class="panel-section">
+      <div class="panel-label">Plant Dynamics</div>
+      <div style="display:flex;flex-direction:column;gap:5px;font-size:9px;color:var(--muted);line-height:1.5">
+        <div>ẍ = u<sub>x</sub> − 0.5sin(x) − 0.3xz − c<sub>d</sub>v<sub>x</sub>|v<sub>x</sub>|</div>
+        <div>ÿ = u<sub>y</sub> − 0.4sin(y) − 0.25yx − c<sub>d</sub>v<sub>y</sub>|v<sub>y</sub>|</div>
+        <div>z̈ = u<sub>z</sub> − g − 0.2v<sub>x</sub>v<sub>y</sub> − c<sub>d</sub>v<sub>z</sub>|v<sub>z</sub>|</div>
+        <div style="margin-top:4px;color:var(--warn)">g = 2.0 &nbsp; c<sub>d</sub> = 0.15</div>
+      </div>
+    </div>
     <div class="panel-section">
       <div class="panel-label">Live Metrics</div>
       <div class="metric-grid">
@@ -247,17 +247,15 @@
         </div>
       </div>
     </div>
-
     <div class="panel-section">
       <div class="panel-label">Legend</div>
       <div style="display:flex;flex-direction:column;gap:6px">
         <div class="legend-item"><div class="legend-dot" style="background:var(--ref)"></div>Reference trajectory</div>
-        <div class="legend-item"><div class="legend-dot" style="background:var(--fl)"></div>Feedback Linearization</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--fl)"></div>Feedback Linearisation</div>
         <div class="legend-item"><div class="legend-dot" style="background:var(--smc)"></div>Sliding Mode Control</div>
         <div class="legend-item"><div class="legend-dot" style="background:var(--adap)"></div>Adaptive Control</div>
       </div>
     </div>
-
     <div class="panel-section">
       <div class="panel-label">Trajectory</div>
       <div style="display:flex;flex-direction:column;gap:6px">
@@ -267,7 +265,6 @@
       </div>
     </div>
   </div>
-
   <!-- 3D VIEWPORT -->
   <div id="viewport">
     <canvas id="three-canvas"></canvas>
@@ -275,8 +272,10 @@
       ORBIT: drag &nbsp;|&nbsp; ZOOM: scroll &nbsp;|&nbsp; PAN: right-drag &nbsp;|&nbsp;
       t = <span id="ov-t">0.00</span>s
     </div>
+    <div class="plant-badge">
+      ⚠ Non-linear plant: gravity + quadratic drag + cross-axis coupling + sinusoidal stiffness
+    </div>
   </div>
-
   <!-- RIGHT PANEL -->
   <div id="right-panel">
     <div class="panel-label">Position (XYZ)</div>
@@ -286,13 +285,10 @@
       <div class="param-row"><span class="param-name" style="color:var(--smc)">SMC</span><span id="pos-smc" class="param-val" style="color:var(--smc)">—</span></div>
       <div class="param-row"><span class="param-name" style="color:var(--adap)">AC</span><span id="pos-adap" class="param-val" style="color:var(--adap)">—</span></div>
     </div>
-
     <div class="panel-label" style="margin-top:8px">Sliding Surface σ</div>
     <canvas id="sigma-canvas" style="width:100%;height:70px;display:block;border:1px solid var(--border);border-radius:4px;background:var(--bg)"></canvas>
-
     <div class="panel-label" style="margin-top:8px">Param Estimate θ̂</div>
     <canvas id="theta-canvas" style="width:100%;height:70px;display:block;border:1px solid var(--border);border-radius:4px;background:var(--bg)"></canvas>
-
     <div class="panel-label" style="margin-top:8px">Cumulative RMS</div>
     <div style="display:flex;flex-direction:column;gap:5px">
       <div class="param-row"><span class="param-name" style="color:var(--fl)">FL</span><div style="flex:1;height:4px;background:var(--border);border-radius:2px;overflow:hidden"><div id="bar-fl" style="height:100%;background:var(--fl);width:0%;transition:width 0.1s"></div></div><span id="rms-fl" class="param-val" style="color:var(--fl);font-size:9px">—</span></div>
@@ -300,7 +296,6 @@
       <div class="param-row"><span class="param-name" style="color:var(--adap)">AC</span><div style="flex:1;height:4px;background:var(--border);border-radius:2px;overflow:hidden"><div id="bar-adap" style="height:100%;background:var(--adap);width:0%;transition:width 0.1s"></div></div><span id="rms-adap" class="param-val" style="color:var(--adap);font-size:9px">—</span></div>
     </div>
   </div>
-
   <!-- BOTTOM ERROR PLOTS -->
   <div id="bottom-panel">
     <div class="plot-area">
@@ -316,26 +311,58 @@
       <canvas class="plot-canvas" id="plot-z"></canvas>
     </div>
   </div>
-
 </div>
-
 <!-- STATUS BAR -->
 <div id="statusbar">
   <div class="sb-item">CONTROLLER <span id="sb-ctrl">FL</span></div>
   <div class="sb-item">TRAJECTORY <span id="sb-traj">LISSAJOUS</span></div>
+  <div class="sb-item">PLANT <span>NON-LINEAR</span></div>
   <div class="sb-item">STEP <span id="sb-step">0</span></div>
   <div class="sb-item">ORBIT CAMERA ACTIVE</div>
 </div>
-
 <script>
+// ═══════════════════════════════════════════════════════
+// NON-LINEAR PLANT DYNAMICS
+// ═══════════════════════════════════════════════════════
+// Plant model (applied as disturbances/forces on each axis):
+//   x-axis: f_x = -0.5*sin(x) - 0.3*x*z - Cd*vx*|vx|
+//   y-axis: f_y = -0.4*sin(y) - 0.25*y*x - Cd*vy*|vy|
+//   z-axis: f_z = -gravity    - 0.2*vx*vy - Cd*vz*|vz|
+//
+// Full dynamics:  accel = u + f(state)
+//   so the controller must compensate for f(state)
+
+const GRAVITY   = 2.0;    // reduced gravity for visual clarity
+const DRAG_COEFF = 0.15;  // quadratic drag coefficient
+const COUPLING_XZ = 0.3;  // x-z cross-coupling gain
+const COUPLING_YX = 0.25; // y-x cross-coupling gain
+const COUPLING_VXY = 0.2; // velocity cross-coupling on z
+const STIFFNESS_X = 0.5;  // sinusoidal stiffness on x
+const STIFFNESS_Y = 0.4;  // sinusoidal stiffness on y
+
+function plantDynamics(state) {
+  // Compute the non-linear plant forces f(state) for each axis
+  const fx = -STIFFNESS_X * Math.sin(state.x)
+             - COUPLING_XZ * state.x * state.z
+             - DRAG_COEFF * state.vx * Math.abs(state.vx);
+
+  const fy = -STIFFNESS_Y * Math.sin(state.y)
+             - COUPLING_YX * state.y * state.x
+             - DRAG_COEFF * state.vy * Math.abs(state.vy);
+
+  const fz = -GRAVITY
+             - COUPLING_VXY * state.vx * state.vy
+             - DRAG_COEFF * state.vz * Math.abs(state.vz);
+
+  return { fx, fy, fz };
+}
+
 // ═══════════════════════════════════════════════════════
 // SIMULATION ENGINE
 // ═══════════════════════════════════════════════════════
-
 const DT = 0.005;
 const TRAIL_LEN = 400;
 const PLOT_LEN  = 600;
-
 let simTime = 0;
 let simStep = 0;
 let paused = false;
@@ -387,8 +414,8 @@ function getRef(t) {
 // ── CONTROLLER STATES ──
 const params = {
   fl:   { kp: 80, kd: 18 },
-  smc:  { lambda: 8, K: 16, eta: 0.08 },
-  adap: { gamma: 3, kp: 15, kd: 7 },
+  smc:  { lambda: 8, K: 30, eta: 0.08 },
+  adap: { gamma: 5, kp: 25, kd: 10 },
 };
 
 const paramDefs = {
@@ -398,13 +425,13 @@ const paramDefs = {
   ],
   smc: [
     { key:'lambda', label:'λ (surface slope)', min:1, max:20, step:0.5 },
-    { key:'K',      label:'K (switch gain)',   min:1, max:40, step:1 },
+    { key:'K',      label:'K (switch gain)',   min:5, max:60, step:1 },
     { key:'eta',    label:'η (boundary)',      min:0.01, max:0.5, step:0.01 },
   ],
   adap: [
-    { key:'gamma', label:'γ (adapt gain)', min:0.5, max:10, step:0.5 },
-    { key:'kp',    label:'Kp',             min:5,   max:50, step:1 },
-    { key:'kd',    label:'Kd',             min:1,   max:20, step:1 },
+    { key:'gamma', label:'γ (adapt gain)', min:0.5, max:20, step:0.5 },
+    { key:'kp',    label:'Kp',             min:5,   max:60, step:1 },
+    { key:'kd',    label:'Kd',             min:1,   max:30, step:1 },
   ],
 };
 
@@ -415,7 +442,8 @@ function makeState(refT) {
     y: r.y + (Math.random()-0.5)*0.3,
     z: r.z + (Math.random()-0.5)*0.3,
     vx: r.dx, vy: r.dy, vz: r.dz,
-    theta_x: 0.5, theta_y: 0.5, theta_z: 0.5, // adaptive params
+    // Adaptive parameter estimates (6 parameters: gravity, 2 stiffness, 2 coupling, 1 vel coupling)
+    theta: [1.5, 0.3, 0.2, 0.2, 0.15, 0.1],  // initial estimates (intentionally wrong)
     sigma_x: 0, sigma_y: 0, sigma_z: 0,
     errSumSq: 0, stepCount: 0,
   };
@@ -436,42 +464,140 @@ function resetSim() {
   updateParamUI();
 }
 
-// ── STEP CONTROLLERS ──
+// ── REGRESSOR VECTOR for adaptive control ──
+// The plant dynamics can be written as:  f(state) = Phi(state) * theta_true
+// where theta_true = [GRAVITY, STIFFNESS_X, STIFFNESS_Y, COUPLING_XZ, COUPLING_YX, COUPLING_VXY]
+// This lets the adaptive controller estimate these parameters online.
+function getRegressor(state, axis) {
+  if (axis === 'x') {
+    // f_x = -stiffness_x*sin(x) - coupling_xz*x*z - drag*vx*|vx|
+    return [0, -Math.sin(state.x), 0, -state.x*state.z, 0, 0];
+  } else if (axis === 'y') {
+    // f_y = -stiffness_y*sin(y) - coupling_yx*y*x - drag*vy*|vy|
+    return [0, 0, -Math.sin(state.y), 0, -state.y*state.x, 0];
+  } else {
+    // f_z = -gravity - coupling_vxy*vx*vy - drag*vz*|vz|
+    return [-1, 0, 0, 0, 0, -state.vx*state.vy];
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// CONTROLLER IMPLEMENTATIONS
+// ═══════════════════════════════════════════════════════
+
+// ── FEEDBACK LINEARISATION ──
+// Assumes FULL knowledge of plant dynamics.
+// Cancels non-linearities exactly: u = desired_accel - f(state)
+// So the closed-loop becomes a linear double integrator.
 function stepFL(state, ref) {
   const {kp, kd} = params.fl;
-  ['x','y','z'].forEach(ax => {
-    const e  = state[ax]   - ref[ax];
-    const ed = state['v'+ax] - ref['d'+ax];
-    const v  = ref['dd'+ax] - kp*e - kd*ed;
-    state['v'+ax] += v * DT;
-    state[ax]     += state['v'+ax] * DT;
-  });
+  const f = plantDynamics(state);
+
+  // X-axis
+  const ex  = state.x - ref.x;
+  const edx = state.vx - ref.dx;
+  const vx  = ref.ddx - kp*ex - kd*edx;
+  const ux  = vx - f.fx;  // cancel the non-linearity
+  state.vx += (ux + f.fx) * DT;  // plant applies f.fx, so net accel = ux + fx = vx
+  state.x  += state.vx * DT;
+
+  // Y-axis
+  const ey  = state.y - ref.y;
+  const edy = state.vy - ref.dy;
+  const vy  = ref.ddy - kp*ey - kd*edy;
+  const uy  = vy - f.fy;
+  state.vy += (uy + f.fy) * DT;
+  state.y  += state.vy * DT;
+
+  // Z-axis
+  const ez  = state.z - ref.z;
+  const edz = state.vz - ref.dz;
+  const vz  = ref.ddz - kp*ez - kd*edz;
+  const uz  = vz - f.fz;
+  state.vz += (uz + f.fz) * DT;
+  state.z  += state.vz * DT;
 }
 
+// ── SLIDING MODE CONTROL ──
+// Assumes PARTIAL knowledge: knows gravity and drag but NOT coupling/stiffness.
+// The robust switching term handles the unmodelled non-linearities.
 function stepSMC(state, ref) {
   const {lambda, K, eta} = params.smc;
-  ['x','y','z'].forEach(ax => {
-    const e  = state[ax]   - ref[ax];
-    const ed = state['v'+ax] - ref['d'+ax];
-    const s  = ed + lambda * e;
-    state['sigma_'+ax] = s;
-    const u = ref['dd'+ax] - K*Math.tanh(s/eta) - lambda*ed;
-    state['v'+ax] += u * DT;
-    state[ax]     += state['v'+ax] * DT;
-  });
+  const f = plantDynamics(state);
+
+  // Known part of dynamics (gravity + drag only)
+  const f_known_x = -DRAG_COEFF * state.vx * Math.abs(state.vx);
+  const f_known_y = -DRAG_COEFF * state.vy * Math.abs(state.vy);
+  const f_known_z = -GRAVITY - DRAG_COEFF * state.vz * Math.abs(state.vz);
+
+  // X-axis
+  const ex  = state.x - ref.x;
+  const edx = state.vx - ref.dx;
+  const sx  = edx + lambda * ex;
+  state.sigma_x = sx;
+  const ux = ref.ddx - f_known_x - K*Math.tanh(sx/eta) - lambda*edx;
+  state.vx += (ux + f.fx) * DT;  // actual plant has full f.fx
+  state.x  += state.vx * DT;
+
+  // Y-axis
+  const ey  = state.y - ref.y;
+  const edy = state.vy - ref.dy;
+  const sy  = edy + lambda * ey;
+  state.sigma_y = sy;
+  const uy = ref.ddy - f_known_y - K*Math.tanh(sy/eta) - lambda*edy;
+  state.vy += (uy + f.fy) * DT;
+  state.y  += state.vy * DT;
+
+  // Z-axis
+  const ez  = state.z - ref.z;
+  const edz = state.vz - ref.dz;
+  const sz  = edz + lambda * ez;
+  state.sigma_z = sz;
+  const uz = ref.ddz - f_known_z - K*Math.tanh(sz/eta) - lambda*edz;
+  state.vz += (uz + f.fz) * DT;
+  state.z  += state.vz * DT;
 }
 
+// ── ADAPTIVE CONTROL ──
+// Assumes NO knowledge of plant parameters.
+// Estimates parameters online using a regressor-based adaptation law.
+// theta_dot = -gamma * error * regressor
 function stepAdap(state, ref) {
   const {gamma, kp, kd} = params.adap;
+  const f = plantDynamics(state);
+
   ['x','y','z'].forEach(ax => {
-    const e   = state[ax]   - ref[ax];
-    const ed  = state['v'+ax] - ref['d'+ax];
-    const phi = ref['dd'+ax] - kp*e - kd*ed;
-    const th  = state['theta_'+ax];
-    const u   = th * phi;
-    state['theta_'+ax] = Math.max(0.1, Math.min(4.0, th - gamma*e*phi*DT));
-    state['v'+ax] += u * DT;
-    state[ax]     += state['v'+ax] * DT;
+    const posKey = ax;
+    const velKey = 'v' + ax;
+    const e  = state[posKey] - ref[ax];
+    const ed = state[velKey] - ref['d'+ax];
+
+    // Get regressor for this axis
+    const phi = getRegressor(state, ax);
+
+    // Estimated plant dynamics from current parameter estimates
+    let f_hat = 0;
+    for (let i = 0; i < 6; i++) f_hat += state.theta[i] * phi[i];
+
+    // Drag compensation (assume drag coefficient known approximately)
+    const dragComp = -DRAG_COEFF * state[velKey] * Math.abs(state[velKey]);
+
+    // Control law: cancel estimated nonlinearities + PD stabilisation
+    const desiredAccel = ref['dd'+ax] - kp*e - kd*ed;
+    const u = desiredAccel - f_hat - dragComp;
+
+    // Adaptation law: update parameter estimates
+    const r = ed + 2.0 * e;  // combined error signal
+    for (let i = 0; i < 6; i++) {
+      state.theta[i] -= gamma * r * phi[i] * DT;
+      // Clamp parameters to reasonable range
+      state.theta[i] = Math.max(-5, Math.min(5, state.theta[i]));
+    }
+
+    // Apply control to plant (plant adds true f)
+    const fTrue = ax === 'x' ? f.fx : (ax === 'y' ? f.fy : f.fz);
+    state[velKey] += (u + fTrue) * DT;
+    state[posKey] += state[velKey] * DT;
   });
 }
 
@@ -492,7 +618,6 @@ function stepController(name, ref) {
 // ═══════════════════════════════════════════════════════
 // THREE.JS SCENE
 // ═══════════════════════════════════════════════════════
-
 const renderer = new THREE.WebGLRenderer({
   canvas: document.getElementById('three-canvas'),
   antialias: true, alpha: false
@@ -536,7 +661,6 @@ function makeSphere(color, radius=0.06) {
   scene.add(mesh);
   return mesh;
 }
-
 function makeGlow(color, radius=0.14) {
   const geo = new THREE.SphereGeometry(radius, 16, 16);
   const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.12, depthWrite: false });
@@ -586,7 +710,6 @@ function updateTrail(name, x, y, z) {
   arr.push(x, y, z);
   if (arr.length > TRAIL_LEN * 3) arr.splice(0, 3);
   if (arr.length < 6) return;
-
   if (trailObjects[name]) scene.remove(trailObjects[name]);
   const pts = [];
   for (let i = 0; i < arr.length; i += 3) pts.push(new THREE.Vector3(arr[i], arr[i+1], arr[i+2]));
@@ -656,20 +779,12 @@ function updateCamera() {
 // ═══════════════════════════════════════════════════════
 // 2D PLOT CANVASES
 // ═══════════════════════════════════════════════════════
-
 let errorHistory = { fl:[[],[],[]], smc:[[],[],[]], adap:[[],[],[]] };
 let sigmaHistory = [];
 let thetaHistory = [];
 let rmsAccum = { fl:0, smc:0, adap:0, n:0 };
 
 const plotColors = { fl: '#3fb950', smc: '#f08060', adap: '#c084fc' };
-
-function resizeCanvas2D(id) {
-  const el = document.getElementById(id);
-  el.width  = el.offsetWidth  * window.devicePixelRatio;
-  el.height = el.offsetHeight * window.devicePixelRatio;
-  return el;
-}
 
 function drawPlot(canvasId, histories, axIdx, colorMap) {
   const el = document.getElementById(canvasId);
@@ -680,7 +795,6 @@ function drawPlot(canvasId, histories, axIdx, colorMap) {
   const W = el.width, H = el.height;
   ctx.fillStyle = '#070b10';
   ctx.fillRect(0,0,W,H);
-
   // grid lines
   ctx.strokeStyle = '#0f1e2e'; ctx.lineWidth = 1;
   for (let g = 0; g <= 4; g++) {
@@ -689,11 +803,9 @@ function drawPlot(canvasId, histories, axIdx, colorMap) {
   }
   ctx.strokeStyle = '#1a2535';
   ctx.beginPath(); ctx.moveTo(0, H/2); ctx.lineTo(W, H/2); ctx.stroke();
-
   // zero label
   ctx.fillStyle = '#3a5060'; ctx.font = `${9*devicePixelRatio}px JetBrains Mono`;
   ctx.fillText('0', 3*devicePixelRatio, H/2 - 3*devicePixelRatio);
-
   // find scale
   let maxV = 0.001;
   const active = showAll ? ['fl','smc','adap'] : [activeController];
@@ -701,7 +813,6 @@ function drawPlot(canvasId, histories, axIdx, colorMap) {
     const arr = histories[k][axIdx];
     arr.forEach(v => { if (Math.abs(v) > maxV) maxV = Math.abs(v); });
   });
-
   // draw each line
   active.forEach(k => {
     const arr = histories[k][axIdx];
@@ -747,7 +858,6 @@ function drawMiniPlot(canvasId, data, color, minV, maxV, label) {
 // ═══════════════════════════════════════════════════════
 // UI HELPERS
 // ═══════════════════════════════════════════════════════
-
 function updateParamUI() {
   const container = document.getElementById('param-container');
   container.innerHTML = '';
@@ -819,7 +929,6 @@ function toggleAllControllers() {
   const btn = document.getElementById('allBtn');
   btn.textContent = showAll ? 'All 3 ON' : 'All 3 OFF';
   btn.className = showAll ? 'btn active' : 'btn';
-  // Show/hide non-active spheres
   updateSphereVisibility();
 }
 
@@ -844,19 +953,15 @@ function changeSpeed(dir) {
 // ═══════════════════════════════════════════════════════
 // MAIN LOOP
 // ═══════════════════════════════════════════════════════
-
 let lastRAF = null;
-
 function tick(ts) {
   requestAnimationFrame(tick);
-
   const stepsPerFrame = Math.max(1, Math.round(speedMult * 3));
   for (let s = 0; s < stepsPerFrame; s++) {
     const ref = getRef(simTime);
     stepController('fl',   ref);
     stepController('smc',  ref);
     stepController('adap', ref);
-
     // collect error histories
     ['fl','smc','adap'].forEach(k => {
       const st = states[k];
@@ -867,15 +972,12 @@ function tick(ts) {
         errorHistory[k].forEach(arr => arr.shift());
       }
     });
-
     sigmaHistory.push(states.smc.sigma_x);
-    thetaHistory.push(states.adap.theta_x);
+    thetaHistory.push(states.adap.theta[0]);  // show gravity estimate convergence
     if (sigmaHistory.length > 400) sigmaHistory.shift();
     if (thetaHistory.length > 400) thetaHistory.shift();
-
     simTime += DT;
     simStep++;
-
     // RMS
     rmsAccum.n++;
     ['fl','smc','adap'].forEach(k => {
@@ -885,9 +987,7 @@ function tick(ts) {
       rmsAccum[k] += ex*ex+ey*ey+ez*ez;
     });
   }
-
   const ref = getRef(simTime);
-
   // Update sphere positions
   ['fl','smc','adap'].forEach(k => {
     const st = states[k];
@@ -903,23 +1003,18 @@ function tick(ts) {
     el.line.geometry.attributes.position.array.set(el.pos);
     el.line.geometry.attributes.position.needsUpdate = true;
   });
-
   spheres.ref.position.set(ref.x, ref.y, ref.z);
   glows.ref.position.set(ref.x, ref.y, ref.z);
   if (showTrails) updateTrail('ref', ref.x, ref.y, ref.z);
-
   updateSphereVisibility();
-
   // Update camera
   updateCamera();
-
   // Render 3D
   const vp = document.getElementById('viewport');
   renderer.setSize(vp.offsetWidth, vp.offsetHeight);
   camera.aspect = vp.offsetWidth / vp.offsetHeight;
   camera.updateProjectionMatrix();
   renderer.render(scene, camera);
-
   // ── UI updates (every 3 frames for perf) ──
   if (simStep % 3 === 0) {
     const st = states[activeController];
@@ -927,38 +1022,33 @@ function tick(ts) {
     const ey = (st.y - ref.y)*1000;
     const ez = (st.z - ref.z)*1000;
     const rms = Math.sqrt((ex*ex+ey*ey+ez*ez)/3);
-
     document.getElementById('m-ex').textContent = ex.toFixed(1)+'mm';
     document.getElementById('m-ey').textContent = ey.toFixed(1)+'mm';
     document.getElementById('m-ez').textContent = ez.toFixed(1)+'mm';
     document.getElementById('m-rms').textContent = rms.toFixed(1)+'mm';
     document.getElementById('ov-t').textContent = simTime.toFixed(2);
     document.getElementById('sb-step').textContent = simStep;
-
     const fmt = s => `(${s.x.toFixed(2)}, ${s.y.toFixed(2)}, ${s.z.toFixed(2)})`;
     document.getElementById('pos-ref').textContent  = fmt(ref);
     document.getElementById('pos-fl').textContent   = fmt(states.fl);
     document.getElementById('pos-smc').textContent  = fmt(states.smc);
     document.getElementById('pos-adap').textContent = fmt(states.adap);
-
     // error labels
     ['x','y','z'].forEach((ax, i) => {
       const st = states[activeController];
       const err = (st[ax] - ref[ax])*1000;
       document.getElementById(`elabel-${ax}`).textContent = err.toFixed(1)+'mm';
     });
-
     // error plots
     drawPlot('plot-x', errorHistory, 0, plotColors);
     drawPlot('plot-y', errorHistory, 1, plotColors);
     drawPlot('plot-z', errorHistory, 2, plotColors);
-
     // mini plots
     let sigMin = -0.5, sigMax = 0.5;
     sigmaHistory.forEach(v => { sigMin=Math.min(sigMin,v); sigMax=Math.max(sigMax,v); });
     drawMiniPlot('sigma-canvas', sigmaHistory, '#79c0ff', sigMin, sigMax);
-    drawMiniPlot('theta-canvas', thetaHistory, '#c084fc', 0, 2.5);
-
+    // theta plot: show convergence towards true gravity value (2.0)
+    drawMiniPlot('theta-canvas', thetaHistory, '#c084fc', 0, 3.0);
     // RMS bars
     const n = rmsAccum.n || 1;
     const rmsVals = {
@@ -977,7 +1067,6 @@ function tick(ts) {
 // ═══════════════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════════════
-
 buildRefCurve();
 resetSim();
 updateParamUI();
